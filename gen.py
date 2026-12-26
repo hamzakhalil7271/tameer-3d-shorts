@@ -74,7 +74,7 @@ SOURCE TEXT:
             except (KeyError,TypeError) as x: bad=['checker answer broken']
         if not bad: E['sources']=['https://en.wikipedia.org/wiki/'+urllib.parse.quote(t.replace(' ','_')) for t,_ in src]; return E
         err='Fix these problems of the last try: '+'; '.join(bad)[:1500]+'\nLast try: '+json.dumps(E,ensure_ascii=False); print('script',tr,bad)
-BAN=re.compile(r'\b(import|fetch|document|window|globalThis|self|eval|Function|XMLHttpRequest|WebSocket|Worker|navigator|location|constructor|Math\.random|Date)\b')
+BAN=re.compile(r'\b(import|fetch|document|globalThis|self|eval|Function|XMLHttpRequest|WebSocket|Worker|navigator|location|constructor|Math\.random|Date)\b|\bwindow\s*(\?\.|[.\[])')
 def scenes(I,E):
     D=f'topics/{I}'; W=f'w/{I}'; err=''; api=open('API.md').read(); ex='\n\n'.join(f'// EXAMPLE {p}\n'+open(f'topics/{p}/scene.js').read()+'\n// its script: '+json.dumps([s['ro'] for s in json.load(open(f'topics/{p}/ep.json'))['scenes']]) for p in('06-borewell','01-crane')); best=0
     for tr in range(5):
