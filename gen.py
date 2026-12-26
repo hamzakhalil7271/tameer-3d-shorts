@@ -81,6 +81,7 @@ def scenes(I,E):
         js=ask(f'''You write three.js scene code for a cartoon 3D engineering explainer.\n{api}\n{ex}\n
 NEW SCRIPT, {len(E['scenes'])} scenes (index 0 first): {json.dumps([s['ro'] for s in E['scenes']])}
 Write the complete scene.js. Every scene must clearly SHOW its sentence: the named part large, centred, moving. Build recognisable detailed objects (15+ parts), a cut-open view of the mechanism and a full background (ground, sky objects or room). Use a scale where the main object is 8-40 units.
+These words are refused anywhere in the file, also as variable names or in comments: import, fetch, document, window, self, eval, Function, Worker, location, constructor, Math.random, Date. For a building window write "glassPane".
 {err}
 Answer with one ```js code block only.''',.4,js=False)
         b=BAN.search(js)
