@@ -39,7 +39,7 @@ def epcheck(E):
     b=[]; S=E['scenes']
     if not 8<=len(S)<=10: b.append('need 8-10 scenes')
     for i,s in enumerate(S,1):
-        if len(s['ur'].split())!=len(s['ro'].split()): b.append(f"scene {i}: ur has {len(s['ur'].split())} words but ro has {len(s['ro'].split())}; they must match word by word")
+        if len(s['ur'].split())!=len(s['ro'].split()): b.append(f"scene {i}: ur has {len(s['ur'].split())} words but ro has {len(s['ro'].split())}; every item of w must be one word without spaces")
         if re.search(r'[A-Za-z0-9]',s['ur']) or re.search(r'[^\x00-\x7f]',s['ro']): b.append(f'scene {i}: ur only Urdu script without digits, ro only latin letters')
         s['sfx']=[x for x in s.get('sfx',[]) if x and x[0] in('clank','ding','buzz','whoosh') and 0<=float(x[1])<=1][:6]
     n=sum(len(s['ur'].split()) for s in S)
@@ -52,15 +52,17 @@ def script(idea,src,ex):
         E=ask(f'''Write a viral 45 second Urdu engineering short: {idea}
 Style: like a clever friend explaining with a 3D cutaway animation. Simple spoken Pakistani Urdu, short sentences, one visible action per scene. Scene 1 = question or shock that names the object. Then problem, then the clever mechanism step by step, then result. Last scene = a question for the comments.
 Use only facts from the SOURCE TEXT or common everyday observation. No numbers unless in the source. 8-10 scenes, 110-145 words in total.
-Each scene: "ur" (Urdu script, no digits or latin letters) and "ro" (the same words in Roman Urdu, EXACTLY the same number of space-separated words in the same order), "sfx" list of [name, moment 0-1], names clank ding buzz whoosh.
+Each scene: "w" = list of [urdu_word, roman_word] pairs in spoken order: the word in Urdu script (no digits or latin letters) and the same word in Roman Urdu (latin letters only). Every item is exactly ONE word without spaces, punctuation attached to the word. One pair = one word of the word count. Also "sfx" list of [name, moment 0-1], names clank ding buzz whoosh.
 Fields: title (Roman Urdu question, 15-88 characters, 1-2 emoji), caption (1-2 sentences Roman Urdu), hashtags (list of 7, starting with "#shorts"), scenes.
 Example: {ex}
 {err}
 Return one JSON object.
 SOURCE TEXT:
-{text}''',.7)
-        try: bad=epcheck(E)
-        except (KeyError,TypeError,ValueError,IndexError) as x: bad=['wrong JSON shape '+repr(x)]
+{text}''',.7); raw=json.dumps(E,ensure_ascii=False)
+        try:
+            for s in E['scenes']: w=s.pop('w'); s['ur']=' '.join(p[0].strip() for p in w); s['ro']=' '.join(p[1].strip() for p in w)
+            bad=epcheck(E)
+        except (KeyError,TypeError,ValueError,IndexError,AttributeError) as x: bad=['wrong JSON shape '+repr(x)]
         if not bad:
             V=ask(f'''Strict fact checker and Urdu editor. JSON: {{"scenes":[{{"scene":1,"ok":true,"kind":"fact|everyday|question","quote":"exact words from the source that support it","problem":""}}],"urdu_score":1-10,"hook_score":1-10,"problem":""}}. Mark ok=false when a claim is wrong, misleading or not supported.
 SCRIPT: {json.dumps([s['ur'] for s in E['scenes']],ensure_ascii=False)}
@@ -73,7 +75,7 @@ SOURCE TEXT:
                 if min(V['urdu_score'],V['hook_score'])<7: bad.append('language or hook weak: '+str(V.get('problem')))
             except (KeyError,TypeError) as x: bad=['checker answer broken']
         if not bad: E['sources']=['https://en.wikipedia.org/wiki/'+urllib.parse.quote(t.replace(' ','_')) for t,_ in src]; return E
-        err='Fix these problems of the last try: '+'; '.join(bad)[:1500]+'\nLast try: '+json.dumps(E,ensure_ascii=False); print('script',tr,bad)
+        err='Fix these problems of the last try: '+'; '.join(bad)[:1500]+'\nLast try: '+raw; print('script',tr,bad)
 BAN=re.compile(r'\b(import|fetch|document|globalThis|self|eval|Function|XMLHttpRequest|WebSocket|Worker|navigator|location|constructor|Math\.random|Date)\b|\bwindow\s*(\?\.|[.\[])')
 def scenes(I,E):
     D=f'topics/{I}'; W=f'w/{I}'; err=''; api=open('API.md').read(); ex='\n\n'.join(f'// EXAMPLE {p}\n'+open(f'topics/{p}/scene.js').read()+'\n// its script: '+json.dumps([s['ro'] for s in json.load(open(f'topics/{p}/ep.json'))['scenes']]) for p in('06-borewell','01-crane')); best=0
@@ -105,7 +107,7 @@ def main():
     if len(L)<4:
         t=[json.load(open(f'topics/{h}/ep.json'))['title'] for h in have]
         L+=[f"{x['idea']} | {'; '.join(x['wikipedia'])}" for x in ask(f'Give 8 new ideas for viral "how is it built / how does it work inside" 3D shorts (machines, construction, everyday objects). Not these: {json.dumps(t)} {json.dumps(done)}. JSON list of {{"idea":"Roman Urdu one line","wikipedia":["exact English Wikipedia title","second title"]}}',1)]
-    ex=json.dumps({k:v for k,v in json.load(open('topics/06-borewell/ep.json')).items() if k!='sources'},ensure_ascii=False)
+    x=json.load(open('topics/03-tanker/ep.json')); x.pop('sources',None); x['scenes']=[{'w':[list(p) for p in zip(s['ur'].split(),s['ro'].split())],**{k:v for k,v in s.items() if k not in('ur','ro')}} for s in x['scenes']]; ex=json.dumps(x,ensure_ascii=False)
     for l in L[:3]:
         idea,w=[x.strip() for x in l.split('|')]; print('IDEA',idea); done.append(l); json.dump(done,open('ideas_done.json','w'),ensure_ascii=False,indent=1)
         src=[x for x in(wiki(t.strip()) for t in w.split(';')) if x]
