@@ -46,11 +46,19 @@ def epcheck(E):
     if not 105<=n<=160: b.append(f'{n} words in total, need 110-145')
     if not 15<=len(E['title'])<=88 or re.search(r'[\u0600-\u06ff]',E['title']): b.append('title: 15-88 characters Roman Urdu')
     return b
+SHAPES = [
+    'PROBLEM FIRST: show the danger or problem, then the clever mechanism that solves it, then the result.',
+    'WRONG WAY FIRST: show what happens when it is done the obvious wrong way, then the right way.',
+    'JOURNEY: follow one thing (a drop, a brick, a wagon, a coin) through the whole machine from start to end.',
+    'HIDDEN PART: start with something everybody sees daily, open it up, and reveal the one hidden part that does the work.',
+    'BUILD UP: build it from the first piece to the last, each scene adds one part and says why it is needed.',
+    'WHAT IF: remove one part and show what would happen, then explain that part.',
+]
 def script(idea,src,ex):
     text='\n\n'.join(f'### {t}\n{x}' for t,x in src); err=''
     for tr in range(4):
         E=ask(f'''Write a viral 45 second Urdu engineering short: {idea}
-Style: like a clever friend explaining with a 3D cutaway animation. Simple spoken Pakistani Urdu, short sentences, one visible action per scene. Scene 1 = question or shock that names the object. Then problem, then the clever mechanism step by step, then result. Last scene = a question for the comments.
+Style: like a clever friend explaining with a 3D cutaway animation. Simple spoken Pakistani Urdu, short sentences, one visible action per scene. Scene 1 names the object and makes people stop scrolling. Story shape of THIS video: {SHAPES[len(os.listdir('topics'))%len(SHAPES)]} The example below shows the format only, do not copy its order, opening or closing words. Last scene = a question about this exact topic.
 Use only facts from the SOURCE TEXT or common everyday observation. No numbers unless in the source. 8-10 scenes, 110-145 words in total.
 Each scene: "w" = list of [urdu_word, roman_word] pairs in spoken order: the word in Urdu script (no digits or latin letters) and the same word in Roman Urdu (latin letters only). Every item is exactly ONE word without spaces, punctuation attached to the word. One pair = one word of the word count. Also "sfx" list of [name, moment 0-1], names clank ding buzz whoosh.
 Fields: title (Roman Urdu question, 15-88 characters, 1-2 emoji), caption (1-2 sentences Roman Urdu), hashtags (list of 7, starting with "#shorts"), scenes.
