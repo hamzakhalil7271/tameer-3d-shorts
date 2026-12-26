@@ -1,0 +1,94 @@
+{
+ "title": "Lift Ki Rassi Toot Jaye To Kya Hoga? 😨🛗",
+ "caption": "Lift ke neeche chhupa safety brake aapko kaise bachata hai? Governor aur wedge ka kamaal.",
+ "hashtags": [
+  "#shorts",
+  "#engineering",
+  "#3danimation",
+  "#urdu",
+  "#hindi",
+  "#kaisebantahai",
+  "#lift",
+  "#elevator"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Elevator#Safety",
+  "https://science.howstuffworks.com/transport/engines-equipment/elevator.htm"
+ ],
+ "scenes": [
+  {
+   "ur": "اگر لفٹ کی رسی ٹوٹ جائے، تو کیا لفٹ سیدھی نیچے گرے گی؟",
+   "ro": "agar lift ki rassi toot jaye, to kya lift seedhi neeche giray gi?"
+  },
+  {
+   "ur": "پہلی بات، لفٹ ایک رسی پر نہیں، لوہے کی کئی رسیوں پر لٹکتی ہے، اور ایک اکیلی بھی وزن اٹھا سکتی ہے۔",
+   "ro": "pehli baat, lift aik rassi par nahi, lohay ki kai rassiyon par latakti hai, aur aik akeli bhi wazan utha sakti hai",
+   "sfx": [
+    [
+     "ding",
+     0.8
+    ]
+   ]
+  },
+  {
+   "ur": "رسی کے دوسرے سرے پر بھاری وزن ہوتا ہے، جو لفٹ کو برابر رکھتا ہے۔",
+   "ro": "rassi ke doosre siray par bhaari wazan hota hai, jo lift ko barabar rakhta hai"
+  },
+  {
+   "ur": "اب فرض کرو ساری رسیاں ایک ساتھ ٹوٹ گئیں، اور لفٹ گرنے لگی۔",
+   "ro": "ab farz karo sari rassiyan aik sath toot gayin, aur lift girne lagi",
+   "sfx": [
+    [
+     "clank",
+     0.45
+    ],
+    [
+     "whoosh",
+     0.6
+    ]
+   ]
+  },
+  {
+   "ur": "اوپر لگا ایک پہیہ، یعنی گورنر، لفٹ کی رفتار پر نظر رکھتا ہے۔ رفتار بڑھتے ہی وہ لاک ہو جاتا ہے۔",
+   "ro": "upar laga aik pahiya, yani governor, lift ki raftaar par nazar rakhta hai raftaar barhte hi wo lock ho jata hai",
+   "sfx": [
+    [
+     "clank",
+     0.85
+    ]
+   ]
+  },
+  {
+   "ur": "لاک ہوتے ہی لفٹ کے نیچے لگے لوہے کے جبڑے پٹڑی کو دونوں طرف سے جکڑ لیتے ہیں۔",
+   "ro": "lock hote hi lift ke neeche lagay lohay ke jabray patri ko dono taraf se jakar lete hain",
+   "sfx": [
+    [
+     "clank",
+     0.6
+    ],
+    [
+     "clank",
+     0.66
+    ]
+   ]
+  },
+  {
+   "ur": "لفٹ جتنا نیچے زور لگاتی ہے، جبڑے اتنا ہی زیادہ کستے ہیں، اور لفٹ رک جاتی ہے۔",
+   "ro": "lift jitna neeche zor lagati hai, jabray utna hi zyada kaste hain, aur lift ruk jati hai",
+   "sfx": [
+    [
+     "ding",
+     0.85
+    ]
+   ]
+  },
+  {
+   "ur": "اور سب سے نیچے جھٹکا سہنے والے بفر بھی لگے ہوتے ہیں۔",
+   "ro": "aur sab se neeche jhatka sehne walay buffer bhi lagay hote hain"
+  },
+  {
+   "ur": "تو اگلی بار لفٹ میں ڈر لگے گا یا نہیں؟ کمنٹ میں بتاؤ۔",
+   "ro": "to agli baar lift mein dar lagay ga ya nahi? comment mein batao"
+  }
+ ]
+}

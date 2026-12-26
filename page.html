@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:P;src:url(/Poppins.ttf)}body{margin:0}</style>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import {makeKit,W,H} from '/kit.js';
+const q=new URLSearchParams(location.search),T=await import(`/topics/${q.get('t')}/scene.js`),E=await (await fetch(q.get('s'))).json();
+await document.fonts.load('900 80px P');const K=makeKit();T.build(K);const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+let a=0;const st=E.scenes.map(s=>{const r=a;a+=s.dur;return r});
+// caption chunks: up to 3 words / 17 letters
+E.scenes.forEach(s=>{s.ch=[];let cur=[];for(const w of s.words){const L=[...cur,w].map(v=>v[2]).join(' ').length;if(cur.length&&(cur.length>=3||L>17||/[?,]$/.test(cur.at(-1)[2]))){s.ch.push(cur);cur=[]}cur.push(w)}s.ch.push(cur)});
+window.total=a;window.shot=(t,qv=.93)=>{let i=st.length-1;while(i&&t<st[i])i--;const s=E.scenes[i],l=t-st[i];T.frame(K,i,Math.min(1,l/s.dur),t);K.render();x.drawImage(K.canvas,0,0);
+ x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+ if(K.mark){const[k,z]=K.mark;x.save();x.translate(W/2,H*.3);x.scale(z,z);x.lineWidth=12;x.strokeStyle='#fff';x.fillStyle=k=='x'?'#e23b3b':'#2fa84f';x.beginPath();x.arc(0,0,92,0,7);x.fill();x.stroke();x.lineWidth=26;x.lineCap='round';x.beginPath();if(k=='x'){x.moveTo(-36,-36);x.lineTo(36,36);x.moveTo(36,-36);x.lineTo(-36,36)}else{x.moveTo(-42,2);x.lineTo(-10,34);x.lineTo(44,-32)}x.stroke();x.restore()}
+ let g=null;for(const y of s.ch)if(l>=y[0][0]-.05)g=y;if(g){const z=Math.min(1,.86+(l-g[0][0]+.05)*1.6);x.save();x.translate(W/2,H*.715);x.scale(z,z);x.font='900 82px P';const tx=g.map(w=>w[2]).join(' ').replace(/[,]/g,'');const m=Math.min(1,960/x.measureText(tx).width);x.scale(m,m);x.lineWidth=20;x.strokeStyle='#17161d';x.strokeText(tx,0,6);x.fillStyle='#fff';x.fillText(tx,0,0);x.restore()}
+ return c.toDataURL('image/jpeg',qv)};window.ready=1;
+</script>

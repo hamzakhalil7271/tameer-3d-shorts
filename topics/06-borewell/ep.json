@@ -1,0 +1,94 @@
+{
+ "title": "Zameen Ke 200 Meter Neeche Se Paani Upar Kaise Aata Hai? 💧",
+ "caption": "Borewell ki khudai se le kar submersible pump tak, poora safar 3D mein.",
+ "hashtags": [
+  "#shorts",
+  "#engineering",
+  "#3danimation",
+  "#urdu",
+  "#hindi",
+  "#kaisebantahai",
+  "#borewell",
+  "#water"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Submersible_pump",
+  "https://en.wikipedia.org/wiki/Water_well"
+ ],
+ "scenes": [
+  {
+   "ur": "زمین کے دو سو میٹر نیچے چھپا پانی آپ کے نلکے تک کیسے پہنچتا ہے؟",
+   "ro": "zameen ke do sau meter neeche chhupa pani aap ke nalkay tak kaise pohanchta hai?"
+  },
+  {
+   "ur": "یہ پانی کسی نہر میں نہیں، بلکہ ریت اور پتھروں کے بیچ چھوٹی چھوٹی جگہوں میں بھرا ہوتا ہے۔",
+   "ro": "yeh pani kisi nehar mein nahi, balkay ret aur patharon ke beech chhoti chhoti jagahon mein bhara hota hai"
+  },
+  {
+   "ur": "سب سے پہلے مشین کا گھومتا ہوا برما مٹی اور چٹان کو کاٹتا ہوا نیچے جاتا ہے۔",
+   "ro": "sab se pehle machine ka ghoomta hua barma mitti aur chataan ko kaatta hua neeche jata hai",
+   "sfx": [
+    [
+     "clank",
+     0.3
+    ],
+    [
+     "clank",
+     0.5
+    ],
+    [
+     "clank",
+     0.7
+    ]
+   ]
+  },
+  {
+   "ur": "سوراخ کی دیواریں گر نہ جائیں، اس لیے اندر پائپ کا ایک خول اتارا جاتا ہے۔",
+   "ro": "suraakh ki deewarein gir na jayen, is liye andar pipe ka aik khol utara jata hai",
+   "sfx": [
+    [
+     "clank",
+     0.8
+    ]
+   ]
+  },
+  {
+   "ur": "نیچے والے پائپ میں باریک سوراخ ہوتے ہیں، تاکہ پانی اندر آئے اور ریت باہر رہے۔",
+   "ro": "neeche walay pipe mein bareek suraakh hote hain, taake pani andar aaye aur ret bahar rahe",
+   "sfx": [
+    [
+     "ding",
+     0.8
+    ]
+   ]
+  },
+  {
+   "ur": "اب ایک کمال دیکھو۔ اوپر سے پانی کھینچو، تو وہ دس میٹر سے زیادہ اوپر نہیں آتا۔",
+   "ro": "ab aik kamaal dekho upar se pani khaincho, to wo das meter se zyada upar nahi aata",
+   "sfx": [
+    [
+     "buzz",
+     0.8
+    ]
+   ]
+  },
+  {
+   "ur": "اس لیے پمپ کو پانی کے اندر اتارا جاتا ہے، تاکہ وہ پانی کو کھینچے نہیں، اوپر دھکیلے۔",
+   "ro": "is liye pump ko pani ke andar utara jata hai, taake wo pani ko khainchay nahi, upar dhakelay"
+  },
+  {
+   "ur": "اس کے اندر ایک کے اوپر ایک کئی پنکھے ہیں، اور ہر پنکھا پانی کا زور بڑھاتا جاتا ہے۔",
+   "ro": "is ke andar aik ke upar aik kai pankhay hain, aur har pankha pani ka zor barhata jata hai"
+  },
+  {
+   "ur": "اور پانی سیدھا آپ کی ٹینکی تک پہنچ جاتا ہے۔ آپ کے گھر کا بور کتنا گہرا ہے؟ کمنٹ کرو۔",
+   "ro": "aur pani seedha aap ki tanki tak pohanch jata hai aap ke ghar ka bore kitna gehra hai? comment karo",
+   "sfx": [
+    [
+     "ding",
+     0.35
+    ]
+   ]
+  }
+ ]
+}

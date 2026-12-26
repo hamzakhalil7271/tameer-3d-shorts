@@ -1,0 +1,109 @@
+{
+ "title": "Taale Ke Andar Aisa Kya Hai Jo Sirf Aik Chaabi Se Khulta Hai? 🔐",
+ "caption": "Chaabi ke daant aur taale ki pins ka raaz 3D mein.",
+ "hashtags": [
+  "#shorts",
+  "#engineering",
+  "#3danimation",
+  "#urdu",
+  "#hindi",
+  "#kaisebantahai",
+  "#lock",
+  "#taala"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Pin_tumbler_lock"
+ ],
+ "scenes": [
+  {
+   "ur": "ایک چھوٹی سی چابی کو کیسے پتا چلتا ہے کہ یہ تالا اسی کا ہے؟",
+   "ro": "aik chhoti si chaabi ko kaise pata chalta hai ke yeh taala isi ka hai?"
+  },
+  {
+   "ur": "تالے کو بیچ سے کاٹو، تو اندر پنوں کی ایک قطار نظر آتی ہے۔",
+   "ro": "taale ko beech se kaato, to andar pinon ki aik qataar nazar aati hai"
+  },
+  {
+   "ur": "ہر پن دو ٹکڑوں میں کٹی ہوتی ہے، اور اوپر سے سپرنگ اسے نیچے دباتا ہے۔",
+   "ro": "har pin do tukron mein kati hoti hai, aur upar se spring isay neeche dabata hai"
+  },
+  {
+   "ur": "بغیر چابی کے اوپر والی پنیں بیچ میں اٹکی رہتی ہیں، اس لیے تالا گھوم ہی نہیں سکتا۔",
+   "ro": "baghair chaabi ke upar wali pinein beech mein atki rehti hain, is liye taala ghoom hi nahi sakta",
+   "sfx": [
+    [
+     "clank",
+     0.5
+    ],
+    [
+     "buzz",
+     0.78
+    ]
+   ]
+  },
+  {
+   "ur": "چابی اندر جاتے ہی اس کے دانت ہر پن کو الگ الگ اونچائی تک اٹھاتے ہیں۔",
+   "ro": "chaabi andar jate hi is ke daant har pin ko alag alag oonchai tak uthate hain",
+   "sfx": [
+    [
+     "clank",
+     0.25
+    ],
+    [
+     "clank",
+     0.38
+    ],
+    [
+     "clank",
+     0.51
+    ],
+    [
+     "clank",
+     0.64
+    ],
+    [
+     "clank",
+     0.77
+    ]
+   ]
+  },
+  {
+   "ur": "صحیح چابی ہو، تو ساری پنوں کا جوڑ بالکل ایک لکیر پر آ جاتا ہے۔",
+   "ro": "sahi chaabi ho, to sari pinon ka jor bilkul aik lakeer par aa jata hai",
+   "sfx": [
+    [
+     "ding",
+     0.75
+    ]
+   ]
+  },
+  {
+   "ur": "اب راستہ صاف ہے، چابی گھومتی ہے، اور تالا کھل جاتا ہے۔",
+   "ro": "ab raasta saaf hai, chaabi ghoomti hai, aur taala khul jata hai",
+   "sfx": [
+    [
+     "clank",
+     0.35
+    ],
+    [
+     "ding",
+     0.7
+    ]
+   ]
+  },
+  {
+   "ur": "غلط چابی میں صرف ایک دانت بھی الگ ہو، تو وہی ایک پن سب کچھ روک دیتی ہے۔",
+   "ro": "ghalat chaabi mein sirf aik daant bhi alag ho, to wohi aik pin sab kuch rok deti hai",
+   "sfx": [
+    [
+     "buzz",
+     0.75
+    ]
+   ]
+  },
+  {
+   "ur": "آپ کے گھر کے تالے میں کتنی پنیں ہیں؟ چابی کے دانت گنو اور کمنٹ میں بتاؤ۔",
+   "ro": "aap ke ghar ke taale mein kitni pinein hain? chaabi ke daant gino aur comment mein batao"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "title": "Aadha Bhara Tanker Poore Bhare Se Zyada Khatarnak Kyun? 🚛😱",
+ "caption": "Tanker ke andar chhupi deewarein kya kaam karti hain? Paani ki lehar ka asli khatra.",
+ "hashtags": [
+  "#shorts",
+  "#engineering",
+  "#3danimation",
+  "#urdu",
+  "#hindi",
+  "#kaisebantahai",
+  "#tanker",
+  "#physics"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Slosh_dynamics",
+  "https://en.wikipedia.org/wiki/Baffle_(liquid_storage)"
+ ],
+ "scenes": [
+  {
+   "ur": "پورا بھرا ٹینکر زیادہ خطرناک ہے، یا آدھا بھرا؟ جواب سن کر حیران رہ جاؤ گے۔",
+   "ro": "poora bhara tanker zyada khatarnak hai, ya aadha bhara? jawab sun kar hairan reh jao ge"
+  },
+  {
+   "ur": "پورے بھرے ٹینکر میں پانی کو ہلنے کی جگہ ہی نہیں ملتی، اس لیے وہ ٹھوس چیز کی طرح چلتا ہے۔",
+   "ro": "pooray bharay tanker mein pani ko hilne ki jagah hi nahi milti, is liye wo thos cheez ki tarah chalta hai",
+   "sfx": [
+    [
+     "ding",
+     0.7
+    ]
+   ]
+  },
+  {
+   "ur": "لیکن آدھے بھرے ٹینکر میں ہزاروں لیٹر پانی آگے پیچھے جھولتا رہتا ہے۔",
+   "ro": "lekin aadhay bharay tanker mein hazaron litre pani aagay peechay jhoolta rehta hai"
+  },
+  {
+   "ur": "ڈرائیور بریک لگائے، تو ٹرک رک جاتا ہے، مگر پانی نہیں رکتا۔",
+   "ro": "driver brake lagaye, to truck ruk jata hai, magar pani nahi rukta",
+   "sfx": [
+    [
+     "whoosh",
+     0.5
+    ]
+   ]
+  },
+  {
+   "ur": "وہ بھاری لہر سامنے کی دیوار سے ٹکراتی ہے، اور رکا ہوا ٹرک آگے دھکیلا جاتا ہے۔",
+   "ro": "wo bhaari lehar samnay ki deewar se takrati hai, aur ruka hua truck aagay dhakela jata hai",
+   "sfx": [
+    [
+     "clank",
+     0.4
+    ],
+    [
+     "buzz",
+     0.75
+    ]
+   ]
+  },
+  {
+   "ur": "اس کا حل ٹینکر کے اندر چھپا ہے۔ لوہے کی سوراخ والی دیواریں، جنہیں بیفل کہتے ہیں۔",
+   "ro": "is ka hal tanker ke andar chhupa hai lohay ki suraakh wali deewarein, jinhein baffle kehte hain",
+   "sfx": [
+    [
+     "clank",
+     0.45
+    ],
+    [
+     "clank",
+     0.55
+    ],
+    [
+     "clank",
+     0.65
+    ]
+   ]
+  },
+  {
+   "ur": "اب پانی سوراخوں سے آہستہ آہستہ گزرتا ہے، اور ایک بڑی لہر چھوٹی چھوٹی لہروں میں ٹوٹ جاتی ہے۔",
+   "ro": "ab pani suraakhon se aahista aahista guzarta hai, aur aik bari lehar chhoti chhoti lehron mein toot jati hai",
+   "sfx": [
+    [
+     "ding",
+     0.85
+    ]
+   ]
+  },
+  {
+   "ur": "اسی لیے وہی بریک لگانے پر ٹرک اب قابو میں رہتا ہے۔",
+   "ro": "isi liye wohi brake lagane par truck ab qaboo mein rehta hai",
+   "sfx": [
+    [
+     "ding",
+     0.6
+    ]
+   ]
+  },
+  {
+   "ur": "مگر دودھ کے کئی ٹینکروں میں یہ دیواریں نہیں ہوتیں۔ کیوں؟ کمنٹ میں بتاؤ۔",
+   "ro": "magar doodh ke kai tankeron mein yeh deewarein nahi hotin kyun? comment mein batao"
+  }
+ ]
+}

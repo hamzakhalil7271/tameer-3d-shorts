@@ -1,0 +1,23 @@
+name: Write a new topic
+on:
+  schedule: [{cron: '20 9 * * *'}]   # after the free Gemini quota resets
+  workflow_dispatch:
+    inputs: {force: {description: 'Write even if stock is full (yes)', required: false, default: ''}}
+permissions: {contents: write}
+concurrency: {group: repo-writes, cancel-in-progress: false}
+jobs:
+  write:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg >/dev/null; pip install -q edge-tts==7.4.2 aiohttp==3.14.5 pillow==13.0.0; npm i --silent
+      - env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', PYTHONUNBUFFERED: '1', FORCE: '${{ inputs.force }}'}
+        run: python gen.py $([ "$FORCE" = yes ] && echo 999 || echo 12)
+      - if: always()
+        run: |
+          git config user.name tameer-bot; git config user.email tameer-bot@users.noreply.github.com
+          git add topics ideas_done.json 2>/dev/null || true; git diff --cached --quiet && exit 0
+          git commit -qm "New topic"; for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 7; done; exit 1

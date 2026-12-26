@@ -1,0 +1,123 @@
+{
+ "title": "Gehray Darya Ke Beech Pul Ka Pillar Kaise Khada Karte Hain? 🌊🌉",
+ "caption": "Behtay darya ke beech sookhi jagah kaise banti hai? Cofferdam ka poora tareeqa 3D mein.",
+ "hashtags": [
+  "#shorts",
+  "#engineering",
+  "#3danimation",
+  "#urdu",
+  "#hindi",
+  "#kaisebantahai",
+  "#bridge",
+  "#cofferdam"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Cofferdam"
+ ],
+ "scenes": [
+  {
+   "ur": "گہرے دریا کے بیچ پل کا ستون کھڑا کرنا ہو، تو پانی کا کیا کرتے ہیں؟",
+   "ro": "gehray darya ke beech pul ka sutoon khada karna ho, to pani ka kya karte hain?"
+  },
+  {
+   "ur": "اگر کنکریٹ سیدھا پانی میں ڈالو، تو تیز بہاؤ اسے بہا لے جائے گا۔",
+   "ro": "agar concrete seedha pani mein dalo, to tez bahao isay baha le jaye ga",
+   "sfx": [
+    [
+     "buzz",
+     0.75
+    ]
+   ]
+  },
+  {
+   "ur": "اس لیے پہلے لوہے کی لمبی چادریں ہتھوڑے سے دریا کی تہہ میں ٹھونکی جاتی ہیں۔",
+   "ro": "is liye pehle lohay ki lambi chadrein hathoray se darya ki teh mein thonki jati hain",
+   "sfx": [
+    [
+     "clank",
+     0.125
+    ],
+    [
+     "clank",
+     0.25
+    ],
+    [
+     "clank",
+     0.375
+    ],
+    [
+     "clank",
+     0.5
+    ],
+    [
+     "clank",
+     0.625
+    ],
+    [
+     "clank",
+     0.75
+    ],
+    [
+     "clank",
+     0.875
+    ]
+   ]
+  },
+  {
+   "ur": "چادریں آپس میں جڑ کر ایک بند ڈبہ بنا دیتی ہیں، جسے کوفر ڈیم کہتے ہیں۔",
+   "ro": "chadrein aapas mein jur kar aik band dabba bana deti hain, jisay coffer dam kehte hain",
+   "sfx": [
+    [
+     "clank",
+     0.4
+    ]
+   ]
+  },
+  {
+   "ur": "اب پمپ اندر کا سارا پانی باہر پھینک دیتے ہیں، اور دریا کے بیچ سوکھی زمین نکل آتی ہے۔",
+   "ro": "ab pump andar ka sara pani bahar phaink dete hain, aur darya ke beech sookhi zameen nikal aati hai",
+   "sfx": [
+    [
+     "ding",
+     0.85
+    ]
+   ]
+  },
+  {
+   "ur": "باہر کا پانی دیواروں کو اندر دباتا ہے، اس لیے اندر لوہے کے مضبوط سہارے لگتے ہیں۔",
+   "ro": "bahar ka pani deewaron ko andar dabata hai, is liye andar lohay ke mazboot saharay lagte hain",
+   "sfx": [
+    [
+     "clank",
+     0.55
+    ],
+    [
+     "clank",
+     0.7
+    ]
+   ]
+  },
+  {
+   "ur": "پھر سریے کا جال بچھتا ہے، اور کنکریٹ کی چوڑی بنیاد ڈالی جاتی ہے۔",
+   "ro": "phir sariye ka jaal bichta hai, aur concrete ki chori bunyaad dali jati hai"
+  },
+  {
+   "ur": "بنیاد کے اوپر ستون اٹھتا جاتا ہے، یہاں تک کہ وہ پانی سے باہر نکل آتا ہے۔",
+   "ro": "bunyaad ke upar sutoon uthta jata hai, yahan tak ke wo pani se bahar nikal aata hai"
+  },
+  {
+   "ur": "آخر میں پانی واپس چھوڑ کر چادریں نکال لیتے ہیں، اور ستون دریا میں کھڑا رہتا ہے۔",
+   "ro": "aakhir mein pani wapas chor kar chadrein nikal lete hain, aur sutoon darya mein khada rehta hai",
+   "sfx": [
+    [
+     "ding",
+     0.85
+    ]
+   ]
+  },
+  {
+   "ur": "سوچو، اگر کام کے بیچ ایک چادر ٹوٹ جائے تو کیا ہو گا؟ کمنٹ میں بتاؤ۔",
+   "ro": "socho, agar kaam ke beech aik chadar toot jaye to kya ho ga? comment mein batao"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+name: Make Tameer 3D video
+on:
+  schedule: [{cron: '10 3 * * *'}, {cron: '40 6 * * *'}]
+  workflow_dispatch:
+    inputs: {topic: {description: 'Topic number or id (empty = next one)', required: false, default: ''}}
+permissions: {contents: write}
+concurrency: {group: repo-writes, cancel-in-progress: false}
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env: {GH_TOKEN: '${{ github.token }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - id: p
+        env: {EVENT: '${{ github.event_name }}', PICK: '${{ inputs.topic }}'}
+        run: python plan.py
+      - if: steps.p.outputs.id != ''
+        env: {ID: '${{ steps.p.outputs.id }}'}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg >/dev/null; pip install -q edge-tts==7.4.2 aiohttp==3.14.5 numpy==2.5.5; npm i --silent
+          python voice.py "topics/$ID/ep.json" "w/$ID/s.json"
+          r() { rm -rf w/f; for k in 0 1 2 3; do node render.mjs "$ID" "w/$ID/s.json" w/f $k 4 & done; for j in $(jobs -p); do wait $j || return 1; done; }
+          r || r
+          python comp.py "w/$ID/s.json" w/f "$ID.mp4" && ffmpeg -y -v error -ss 1.2 -i "$ID.mp4" -frames:v 1 "$ID-cover.jpg"
+          python release_json.py "$ID" "${{ github.repository }}"
+          gh release delete "$ID" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$ID" "$ID.mp4" "$ID-cover.jpg" -t "$ID" -n "Tameer 3D"
+          git config user.name tameer-bot; git config user.email tameer-bot@users.noreply.github.com
+          git add ready; git commit -qm "Ready: $ID"; for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 7; done; exit 1
