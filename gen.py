@@ -1,6 +1,8 @@
 """gen.py [max_stock]: writes ONE new episode with Google Gemini (free tier): script from Wikipedia text, fact check, 3D scene code,
 test render, picture check by Gemini. Saves topics/NN-id only when every check passes."""
 import base64,glob,json,os,re,shutil,subprocess,sys,time,urllib.parse,urllib.request
+from winner import hint,title_problem
+CHANNEL='UCt4RolhkIn0r0-mNnnxnTwg'
 KEY=os.environ.get('GEMINI_API_KEY','').strip(); API='https://generativelanguage.googleapis.com/v1beta/'; T0=time.time(); LIMIT=60*75
 def http(u,body=None,h={},to=300):
     r=urllib.request.Request(u,json.dumps(body).encode() if body else None,{'User-Agent':'engineering-video-writer/1.0',**h,'Content-Type':'application/json'})
@@ -46,6 +48,7 @@ def epcheck(E):
     n=sum(len(s['ur'].split()) for s in S)
     if not 105<=n<=160: b.append(f'{n} words in total, need 110-145')
     if not 15<=len(E['title'])<=88 or re.search(r'[\u0600-\u06ff]',E['title']): b.append('title: 15-88 characters Roman Urdu')
+    if title_problem(E['title']): b.append(title_problem(E['title']))
     return b
 SHAPES = [
     'PROBLEM FIRST: show the danger or problem, then the clever mechanism that solves it, then the result.',
@@ -59,8 +62,7 @@ def script(idea,src,ex):
     text='\n\n'.join(f'### {t}\n{x}' for t,x in src); err=''
     for tr in range(4):
         E=ask(f'''Write a viral 45 second Urdu engineering short: {idea}
-Style: like a clever friend explaining with a 3D cutaway animation. Simple spoken Pakistani Urdu, short sentences, one visible action per scene. Scene 1 names the object and makes people stop scrolling. Story shape of THIS video: {SHAPES[len(os.listdir('topics'))%len(SHAPES)]} The example below shows the format only, do not copy its order, opening or closing words. Last scene = a question about this exact topic.
-Use only facts from the SOURCE TEXT or common everyday observation. No numbers unless in the source. 8-10 scenes, 110-145 words in total.
+Style: like a clever friend explaining with a 3D cutaway animation. Simple spoken Pakistani Urdu, short sentences, one visible action per scene. Scene 1 names the object and makes people stop scrolling. Story shape of THIS video: {SHAPES[len(os.listdir('topics'))%len(SHAPES)]} The example below shows the format only, do not copy its order, opening or closing words. Last scene = a question about this exact topic.{hint(CHANNEL)}Use only facts from the SOURCE TEXT or common everyday observation. No numbers unless in the source. 8-10 scenes, 110-145 words in total.
 Each scene: "w" = list of [urdu_word, roman_word] pairs in spoken order: the word in Urdu script (no digits or latin letters) and the same word in Roman Urdu (latin letters only). Every item is exactly ONE word without spaces, punctuation attached to the word. One pair = one word of the word count. Also "sfx" list of [name, moment 0-1], names clank ding buzz whoosh.
 Fields: title (Roman Urdu question, 15-88 characters, 1-2 emoji), caption (1-2 sentences Roman Urdu), hashtags (list of 7, starting with "#shorts"), scenes.
 Example: {ex}
@@ -109,6 +111,7 @@ Judge strictly as an art director. JSON: {{"scenes":[{{"scene":1,"score":1-10,"p
         err=f'An art director saw the last try (overall {ov}/10). Fix: '+'; '.join(f'scene {n}: {p}' for n,s,p in sc if s<8)[:2500]+'\nKeep what worked. Last code:\n'+js
 def keep(done,l): done.remove(l); json.dump(done,open('ideas_done.json','w'),ensure_ascii=False,indent=1)
 def main():
+    hint(CHANNEL)
     top=int(sys.argv[1]) if len(sys.argv)>1 else 12; have=sorted(os.listdir('topics')); ready={os.path.basename(f)[:-5] for f in glob.glob('ready/*.json')}
     left=[t for t in have if t not in ready]; print('stock',len(left))
     if len(left)>=top: return
@@ -116,7 +119,7 @@ def main():
     done=json.load(open('ideas_done.json')) if os.path.exists('ideas_done.json') else []; L=[l.strip() for l in open('ideas.txt') if '|' in l and l.strip() not in done]
     if len(L)<4:
         t=[json.load(open(f'topics/{h}/ep.json'))['title'] for h in have]
-        L+=[f"{x['idea']} | {'; '.join(x['wikipedia'])}" for x in ask(f'Give 8 new ideas for viral "how is it built / how does it work inside" 3D shorts (machines, construction, everyday objects). Not these: {json.dumps(t)} {json.dumps(done)}. JSON list of {{"idea":"Roman Urdu one line","wikipedia":["exact English Wikipedia title","second title"]}}',1)]
+        L+=[f"{x['idea']} | {'; '.join(x['wikipedia'])}" for x in ask(f'Give 8 new ideas for viral "how is it built / how does it work inside" 3D shorts (machines, construction, everyday objects). Not these: {json.dumps(t)} {json.dumps(done)}. {json.dumps(hint(CHANNEL))} JSON list of {{"idea":"Roman Urdu one line","wikipedia":["exact English Wikipedia title","second title"]}}',1)]
     x=json.load(open('topics/03-tanker/ep.json')); x.pop('sources',None); x['scenes']=[{'w':[list(p) for p in zip(s['ur'].split(),s['ro'].split())],**{k:v for k,v in s.items() if k not in('ur','ro')}} for s in x['scenes']]; ex=json.dumps(x,ensure_ascii=False)
     for l in L[:3]:
         idea,w=[x.strip() for x in l.split('|')]; print('IDEA',idea); done.append(l); json.dump(done,open('ideas_done.json','w'),ensure_ascii=False,indent=1)
