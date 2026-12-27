@@ -90,7 +90,7 @@ def scenes(I,E):
     for tr in range(5):
         js=ask(f'''You write three.js scene code for a cartoon 3D engineering explainer.\n{api}\n{ex}\n
 NEW SCRIPT, {len(E['scenes'])} scenes (index 0 first): {json.dumps([s['ro'] for s in E['scenes']])}
-Write the complete scene.js. Every scene must clearly SHOW its sentence: the named part large, centred, moving. Build recognisable detailed objects (15+ parts), a cut-open view of the mechanism and a full background (ground, sky objects or room). Use a scale where the main object is 8-40 units.
+Write the complete scene.js. Every scene must clearly SHOW its sentence: the named part large, centred, moving. Build recognisable detailed objects (15+ parts), a cut-open view of the mechanism and a full background (ground, sky objects or room). Use a scale where the main object is 8-40 units. At least half of the scenes must show the INSIDE of the object, cut open (front half left out), with the described thing visible and moving (water, bubbles, steam, food, gears, pins). Use at least 4 clearly different camera views: whole object, inside cutaway, extreme close-up of the working part, result.
 These words are refused anywhere in the file, also as variable names or in comments: import, fetch, document, window, self, eval, Function, Worker, location, constructor, Math.random, Date. For a building window write "glassPane".
 {err}
 Answer with one ```js code block only.''',.4,js=False)
@@ -100,7 +100,7 @@ Answer with one ```js code block only.''',.4,js=False)
         r=subprocess.run(['bash','still.sh',I],capture_output=True,text=True,timeout=600); bad=[l for l in (r.stdout+r.stderr).splitlines() if 'rror' in l and '404' not in l][:6]
         if bad or not os.path.exists(W+'/a.jpg'): err='The code of the last try crashed: '+' | '.join(bad)[:900]+'\nLast code:\n'+js; print('code',tr,bad); continue
         V=ask(f'''This contact sheet shows a 3D explainer short: 2 frames per scene (20% and 90%), left to right, 10 per row. Black cells at the end are unused. Script: {json.dumps([f"{i+1}. {s['ro']}" for i,s in enumerate(E['scenes'])])}
-Judge strictly as an art director. JSON: {{"scenes":[{{"scene":1,"score":1-10,"problem":"what is wrong and how to fix it"}}],"overall":1-10}}. Score under 6 when the picture is empty, the subject is out of frame, hidden, unrecognisable, wrongly built, or does not show the sentence.''',0,img=W+'/a.jpg')
+Judge strictly as an art director. JSON: {{"scenes":[{{"scene":1,"score":1-10,"problem":"what is wrong and how to fix it"}}],"overall":1-10}}. Score under 6 when the picture is empty, the subject is out of frame, hidden, unrecognisable, wrongly built, or does not show the sentence. Score 4 or less for any scene that talks about something inside or happening (boiling, blocking, pushing, locking) when the picture shows only the closed outside, and overall 5 or less if most scenes look like the same picture.''',0,img=W+'/a.jpg')
         try: sc=[(v['scene'],float(v['score']),v.get('problem','')) for v in V['scenes']]; ov=float(V['overall'])
         except (KeyError,TypeError,ValueError): continue
         print('look',tr,ov,[s for _,s,_ in sc])
