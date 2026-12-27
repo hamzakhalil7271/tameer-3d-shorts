@@ -1,0 +1,128 @@
+{
+ "title": "Lohay Ki Submarine Doob Kar Wapas Upar Kaise Aati Hai? 🌊⚓",
+ "caption": "Submarine ka asli raaz engine nahi, us ke ballast tank hain. Hawa aur pani ka khel 3D mein dekho.",
+ "hashtags": [
+  "#shorts",
+  "#engineering",
+  "#3danimation",
+  "#urdu",
+  "#hindi",
+  "#kaisebantahai",
+  "#submarine",
+  "#ocean"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Submarine",
+  "https://en.wikipedia.org/wiki/Ballast_tank"
+ ],
+ "scenes": [
+  {
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ]
+   ],
+   "ur": "لوگ سمجھتے ہیں آبدوز صرف انجن کے زور سے ڈوبتی ہے۔ اصل راز کہیں اور ہے",
+   "ro": "log samajhte hain aabdoz sirf engine ke zor se doobti hai asal raaz kahin aur hai"
+  },
+  {
+   "sfx": [
+    [
+     "clank",
+     0.3
+    ]
+   ],
+   "ur": "اسے بیچ سے کاٹو، تو کناروں پر بڑی ٹنکیاں ہیں، جنہیں بیلسٹ ٹینک کہتے ہیں",
+   "ro": "isay beech se kaato, to kinaron par bari tankiyan hain, jinhein ballast tank kehte hain"
+  },
+  {
+   "sfx": [
+    [
+     "ding",
+     0.7
+    ]
+   ],
+   "ur": "جب تک ان میں ہوا ہے، آبدوز ہلکی ہے اور سطح پر تیرتی ہے",
+   "ro": "jab tak in mein hawa hai, aabdoz halki hai aur satah par tairti hai"
+  },
+  {
+   "sfx": [
+    [
+     "clank",
+     0.2
+    ],
+    [
+     "whoosh",
+     0.5
+    ]
+   ],
+   "ur": "غوطہ لگانا ہو، تو اوپر کے ڈھکن کھلتے ہیں اور ہوا باہر نکل جاتی ہے",
+   "ro": "ghota lagana ho, to upar ke dhakkan khulte hain aur hawa bahar nikal jati hai"
+  },
+  {
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ]
+   ],
+   "ur": "نیچے سے سمندر کا پانی اندر بھرتا ہے، اور آبدوز بھاری ہو کر ڈوبنے لگتی ہے",
+   "ro": "neechay se samundar ka pani andar bharta hai, aur aabdoz bhaari ho kar doobne lagti hai"
+  },
+  {
+   "sfx": [
+    [
+     "buzz",
+     0.3
+    ]
+   ],
+   "ur": "جتنا گہرا جاؤ، پانی اتنا ہی زور سے دباتا ہے۔ اس لیے اندر کا خول بہت مضبوط ہوتا ہے",
+   "ro": "jitna gehra jao, pani utna hi zor se dabata hai is liye andar ka khol bohat mazboot hota hai"
+  },
+  {
+   "sfx": [
+    [
+     "clank",
+     0.3
+    ],
+    [
+     "whoosh",
+     0.7
+    ]
+   ],
+   "ur": "اب واپس آنا ہے۔ اوپر کے ڈھکن بند، اور سلنڈر کی دبی ہوئی ہوا ٹنکیوں میں چھوڑ دو",
+   "ro": "ab wapas aana hai upar ke dhakkan band, aur cylinder ki dabi hui hawa tankiyon mein chhor do"
+  },
+  {
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ]
+   ],
+   "ur": "ہوا پانی کو نیچے کے راستے باہر دھکیل دیتی ہے",
+   "ro": "hawa pani ko neechay ke raastay bahar dhakel deti hai"
+  },
+  {
+   "sfx": [
+    [
+     "whoosh",
+     0.6
+    ]
+   ],
+   "ur": "آبدوز پھر ہلکی ہوتی ہے، اور سیدھی سطح پر آ جاتی ہے",
+   "ro": "aabdoz phir halki hoti hai, aur seedhi satah par aa jati hai"
+  },
+  {
+   "sfx": [
+    [
+     "buzz",
+     0.4
+    ]
+   ],
+   "ur": "اب بتاؤ، اگر سلنڈر کی ہوا ختم ہو جائے، تو یہ اوپر کیسے آئے گی؟",
+   "ro": "ab batao, agar cylinder ki hawa khatam ho jaye, to yeh upar kaise aaye gi?"
+  }
+ ]
+}

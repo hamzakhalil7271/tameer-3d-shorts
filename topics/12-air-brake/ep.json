@@ -1,0 +1,131 @@
+{
+ "title": "Truck Ki Brake Se Sari Hawa Nikal Jaye To Kya Hoga? 🚛💨",
+ "caption": "Truck ki brake hawa se chalti hai. Hawa khatam ho jaye to aik chhupa hua spring kya karta hai? 3D mein dekho.",
+ "hashtags": [
+  "#shorts",
+  "#engineering",
+  "#3danimation",
+  "#urdu",
+  "#hindi",
+  "#kaisebantahai",
+  "#truck",
+  "#airbrake"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Air_brake_(road_vehicle)"
+ ],
+ "scenes": [
+  {
+   "sfx": [
+    [
+     "whoosh",
+     0.6
+    ]
+   ],
+   "ur": "اس بھاری ٹرک کی بریک ہوا سے چلتی ہے۔ سوچو، ساری ہوا نکل جائے تو؟",
+   "ro": "is bhaari truck ki brake hawa se chalti hai socho, sari hawa nikal jaye to?"
+  },
+  {
+   "sfx": [
+    [
+     "buzz",
+     0.2
+    ]
+   ],
+   "ur": "پہلے عام دن دیکھو۔ انجن سے چلنے والا کمپریسر ٹنکی میں ہوا بھرتا رہتا ہے",
+   "ro": "pehle aam din dekho engine se chalne wala compressor tanki mein hawa bharta rehta hai"
+  },
+  {
+   "sfx": [
+    [
+     "clank",
+     0.2
+    ],
+    [
+     "whoosh",
+     0.5
+    ]
+   ],
+   "ur": "ڈرائیور پیڈل دباتا ہے، اور ہوا پائپ سے دوڑ کر پہیے تک پہنچتی ہے",
+   "ro": "driver pedal dabata hai, aur hawa pipe se daur kar pahiye tak pohanchti hai"
+  },
+  {
+   "sfx": [
+    [
+     "clank",
+     0.5
+    ]
+   ],
+   "ur": "وہاں ہوا ڈنڈے کو دھکیلتی ہے، بریک پہیے کے اندر رگڑتی ہے، اور ٹرک رک جاتا ہے",
+   "ro": "wahan hawa danday ko dhakelti hai, brake pahiye ke andar ragarti hai, aur truck ruk jata hai"
+  },
+  {
+   "sfx": [
+    [
+     "whoosh",
+     0.3
+    ],
+    [
+     "buzz",
+     0.7
+    ]
+   ],
+   "ur": "اب پائپ پھٹ گیا اور ہوا نکل گئی۔ کیا ٹرک بے قابو ہو جائے گا؟",
+   "ro": "ab pipe phat gaya aur hawa nikal gayi kya truck be qaboo ho jaye ga?"
+  },
+  {
+   "sfx": [
+    [
+     "ding",
+     0.5
+    ]
+   ],
+   "ur": "نہیں! اس ڈبے کے پیچھے ایک بہت طاقتور سپرنگ چھپا ہوتا ہے",
+   "ro": "nahi! is dabbay ke peechay aik bohat taaqatwar spring chhupa hota hai"
+  },
+  {
+   "sfx": [
+    [
+     "buzz",
+     0.4
+    ]
+   ],
+   "ur": "چلتے ٹرک میں ہوا ہی اس سپرنگ کو دبا کر رکھتی ہے",
+   "ro": "chalte truck mein hawa hi is spring ko daba kar rakhti hai"
+  },
+  {
+   "sfx": [
+    [
+     "clank",
+     0.5
+    ],
+    [
+     "ding",
+     0.8
+    ]
+   ],
+   "ur": "ہوا گئی، تو سپرنگ کھل کر خود بریک لگا دیتا ہے",
+   "ro": "hawa gayi, to spring khul kar khud brake laga deta hai"
+  },
+  {
+   "sfx": [
+    [
+     "clank",
+     0.6
+    ]
+   ],
+   "ur": "یعنی ہوا کے بغیر یہ ٹرک بھاگتا نہیں، بلکہ وہیں جم جاتا ہے",
+   "ro": "yani hawa ke baghair yeh truck bhaagta nahi, balkay wahin jam jata hai"
+  },
+  {
+   "sfx": [
+    [
+     "whoosh",
+     0.6
+    ]
+   ],
+   "ur": "اب بتاؤ، رکتے ہوئے ٹرک سے وہ زور کی پھس کی آواز کیوں آتی ہے؟",
+   "ro": "ab batao, rukte huay truck se wo zor ki phus ki awaaz kyun aati hai?"
+  }
+ ]
+}
