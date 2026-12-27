@@ -25,6 +25,7 @@ jobs:
           r() { rm -rf w/f; for k in 0 1 2 3; do node render.mjs "$ID" "w/$ID/s.json" w/f $k 4 & done; for j in $(jobs -p); do wait $j || return 1; done; }
           r || r
           python comp.py "w/$ID/s.json" w/f "$ID.mp4" && ffmpeg -y -v error -ss 1.2 -i "$ID.mp4" -frames:v 1 "$ID-cover.jpg"
+          pip install -q pillow numpy; python outro.py "$ID.mp4" || echo "::warning::outro skipped"
           python release_json.py "$ID" "${{ github.repository }}"
           gh release delete "$ID" -y --cleanup-tag 2>/dev/null || true
           gh release create "$ID" "$ID.mp4" "$ID-cover.jpg" -t "$ID" -n "Tameer 3D"
