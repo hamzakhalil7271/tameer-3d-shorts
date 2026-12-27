@@ -10,12 +10,13 @@ def models():
     f=[m for m in M if re.fullmatch(r'models/gemini-[\d.]+-(pro|flash|flash-lite)',m)]; v=lambda m:float(re.search(r'-(\d+(\.\d+)?)',m)[1])
     return sorted(f,key=lambda m:('lite' in m,-v(m),'pro' not in m))
 MODELS=None
-def ask(prompt,temp=.6,img=None,js=True):
+class Busy(SystemExit): pass   # Gemini's fault, not the idea's: the idea is tried again next day
+def ask(prompt,temp=.6,img=None,js=True,lite=True):
     global MODELS
     if MODELS is None: MODELS=models(); print('models',MODELS)
     parts=[dict(text=prompt)]+([dict(inline_data=dict(mime_type='image/jpeg',data=base64.b64encode(open(img,'rb').read()).decode()))] if img else []); last=''
     for k in range(4):
-        for m in list(MODELS):
+        for m in [m for m in MODELS if lite or 'lite' not in m]:
             if time.time()-T0>LIMIT: raise SystemExit('out of time')
             try:
                 g=dict(temperature=temp,maxOutputTokens=60000); 
@@ -27,10 +28,10 @@ def ask(prompt,temp=.6,img=None,js=True):
             except Exception as e:
                 c=getattr(e,'code',None); b=e.read().decode('utf8','replace') if c else ''; last=f'{m} {type(e).__name__} {c or ""}'; print('retry',last,re.findall(r'"quotaId":\s*"([^"]+)"',b)[:1])
                 if c in(400,403,404) or 'PerDay' in b: MODELS.remove(m)
+                if all('lite' in m for m in MODELS): raise Busy('only flash-lite models are left today (daily limit of the better ones is used up): stopped, idea kept for the next run. Last: '+last)
                 time.sleep(5)
-        if not MODELS: break
         time.sleep(40)
-    raise SystemExit('Gemini not answering: '+last)
+    raise Busy('Gemini not answering, idea kept for the next run: '+last)
 def wiki(t):
     q=urllib.parse.urlencode(dict(action='query',prop='extracts',explaintext=1,redirects=1,format='json',titles=t)); p=list(http('https://en.wikipedia.org/w/api.php?'+q)['query']['pages'].values())[0]; x=p.get('extract','')
     return (p['title'],x[:22000]) if len(x)>1200 else None
@@ -90,22 +91,23 @@ def scenes(I,E):
     for tr in range(5):
         js=ask(f'''You write three.js scene code for a cartoon 3D engineering explainer.\n{api}\n{ex}\n
 NEW SCRIPT, {len(E['scenes'])} scenes (index 0 first): {json.dumps([s['ro'] for s in E['scenes']])}
-Write the complete scene.js. Every scene must clearly SHOW its sentence: the named part large, centred, moving. Build recognisable detailed objects (15+ parts), a cut-open view of the mechanism and a full background (ground, sky objects or room). Use a scale where the main object is 8-40 units.
+Write the complete scene.js. Every scene must clearly SHOW its sentence: the named part large, centred, moving. Build recognisable detailed objects (15+ parts), a cut-open view of the mechanism and a full background (ground, sky objects or room). Use a scale where the main object is 8-40 units. At least half of the scenes must show the INSIDE of the object, cut open (front half left out), with the described thing visible and moving (water, bubbles, steam, food, gears, pins). Use at least 4 clearly different camera views: whole object, inside cutaway, extreme close-up of the working part, result.
 These words are refused anywhere in the file, also as variable names or in comments: import, fetch, document, window, self, eval, Function, Worker, location, constructor, Math.random, Date. For a building window write "glassPane".
 {err}
-Answer with one ```js code block only.''',.4,js=False)
+Answer with one ```js code block only.''',.4,js=False,lite=False)
         b=BAN.search(js)
         if b or 'export function frame' not in js or 'export function build' not in js: err=f'Last try was refused: forbidden word or missing export ({b and b[0]}).'; print('code',tr,err); continue
         open(D+'/scene.js','w').write(js)
         r=subprocess.run(['bash','still.sh',I],capture_output=True,text=True,timeout=600); bad=[l for l in (r.stdout+r.stderr).splitlines() if 'rror' in l and '404' not in l][:6]
         if bad or not os.path.exists(W+'/a.jpg'): err='The code of the last try crashed: '+' | '.join(bad)[:900]+'\nLast code:\n'+js; print('code',tr,bad); continue
         V=ask(f'''This contact sheet shows a 3D explainer short: 2 frames per scene (20% and 90%), left to right, 10 per row. Black cells at the end are unused. Script: {json.dumps([f"{i+1}. {s['ro']}" for i,s in enumerate(E['scenes'])])}
-Judge strictly as an art director. JSON: {{"scenes":[{{"scene":1,"score":1-10,"problem":"what is wrong and how to fix it"}}],"overall":1-10}}. Score under 6 when the picture is empty, the subject is out of frame, hidden, unrecognisable, wrongly built, or does not show the sentence.''',0,img=W+'/a.jpg')
+Judge strictly as an art director. JSON: {{"scenes":[{{"scene":1,"score":1-10,"problem":"what is wrong and how to fix it"}}],"overall":1-10}}. Score under 6 when the picture is empty, the subject is out of frame, hidden, unrecognisable, wrongly built, or does not show the sentence. Score 4 or less for any scene that talks about something inside or happening (boiling, blocking, pushing, locking) when the picture shows only the closed outside, and overall 5 or less if most scenes look like the same picture.''',0,img=W+'/a.jpg',lite=False)
         try: sc=[(v['scene'],float(v['score']),v.get('problem','')) for v in V['scenes']]; ov=float(V['overall'])
         except (KeyError,TypeError,ValueError): continue
         print('look',tr,ov,[s for _,s,_ in sc])
         if ov>=7 and len(sc)>=len(E['scenes']) and min(s for _,s,_ in sc)>=6: return True
         err=f'An art director saw the last try (overall {ov}/10). Fix: '+'; '.join(f'scene {n}: {p}' for n,s,p in sc if s<8)[:2500]+'\nKeep what worked. Last code:\n'+js
+def keep(done,l): done.remove(l); json.dump(done,open('ideas_done.json','w'),ensure_ascii=False,indent=1)
 def main():
     top=int(sys.argv[1]) if len(sys.argv)>1 else 12; have=sorted(os.listdir('topics')); ready={os.path.basename(f)[:-5] for f in glob.glob('ready/*.json')}
     left=[t for t in have if t not in ready]; print('stock',len(left))
@@ -120,11 +122,13 @@ def main():
         idea,w=[x.strip() for x in l.split('|')]; print('IDEA',idea); done.append(l); json.dump(done,open('ideas_done.json','w'),ensure_ascii=False,indent=1)
         src=[x for x in(wiki(t.strip()) for t in w.split(';')) if x]
         if not src: continue
-        E=script(idea,src,ex)
+        try: E=script(idea,src,ex)
+        except Busy: keep(done,l); raise
         if not E: continue
         n=1+max(int(h[:2]) if len(h.split('-')[0])==2 else int(h.split('-')[0]) for h in have); I=f"{n:02d}-"+re.sub(r'[^a-z0-9]+','-',src[0][0].lower()).strip('-')[:30]; os.makedirs(f'topics/{I}',exist_ok=True)
         json.dump(E,open(f'topics/{I}/ep.json','w'),ensure_ascii=False,indent=1); ok=False
         try: ok=scenes(I,E)
+        except Busy: keep(done,l); raise
         finally:
             if not ok: shutil.rmtree(f'topics/{I}',ignore_errors=True)
         if ok: print('NEW',I,E['title']); return
