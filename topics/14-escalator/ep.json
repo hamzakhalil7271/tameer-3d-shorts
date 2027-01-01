@@ -1,0 +1,99 @@
+{
+ "title": "Escalator Ki Seerhiyan Niche Jakar Kahan Gayab Hoti Hain? 🪜⚙️",
+ "caption": "Escalator ke andar chhupa chain aur track mechanism dekhein. Seerhiyan niche jakar kahan jati hain?",
+ "hashtags": [
+  "#shorts",
+  "#engineering",
+  "#3danimation",
+  "#urdu",
+  "#escalator",
+  "#science",
+  "#technology"
+ ],
+ "scenes": [
+  {
+   "sfx": [
+    [
+     "buzz",
+     0.7
+    ]
+   ],
+   "ur": "اگر چلتی سیڑھی کے اسٹیپس نیچے پہنچ کر غائب نہ ہوں، تو اگلا قدم شدید چوٹ دے سکتا ہے!",
+   "ro": "Agar chalti seerhi ke steps niche pahunch kar gayab na hon, to agla qadam shadeed chot de sakta hai!"
+  },
+  {
+   "sfx": [
+    [
+     "clank",
+     0.6
+    ]
+   ],
+   "ur": "عام طور پر لوگ سوچتے ہیں کہ سیڑھیاں نیچے کسی ڈبے میں جمع ہو جاتی ہیں۔",
+   "ro": "Aam tor par log sochte hain ke seerhiyan niche kisi dibbe mein jama ho jati hain."
+  },
+  {
+   "sfx": [
+    [
+     "buzz",
+     0.5
+    ]
+   ],
+   "ur": "لیکن اگر ایسا ہوتا، تو یہ لوہا چند سیکنڈ میں پوری مشین توڑ دیتا!",
+   "ro": "Lekin agar aisa hota, to yeh loha chand second mein poori machine tor deta!"
+  },
+  {
+   "sfx": [
+    [
+     "whoosh",
+     0.4
+    ]
+   ],
+   "ur": "حقیقت میں یہ سیڑھیاں کبھی غائب نہیں ہوتیں، بلکہ ایک مسلسل لوپ میں چلتی ہیں۔",
+   "ro": "Haqeeqat mein yeh seerhiyan kabhi gayab nahi hotin, balkay aik musalsal loop mein chalti hain."
+  },
+  {
+   "ur": "ہر اسٹیپ کے آگے اور پیچھے کے پہیے دو الگ ٹریکس پر رکھے ہوتے ہیں۔",
+   "ro": "Har step ke aagay aur peechay ke pahiye do alag tracks par rakhay hote hain.",
+   "sfx": []
+  },
+  {
+   "sfx": [
+    [
+     "ding",
+     0.6
+    ]
+   ],
+   "ur": "کنارے پر پہنچتے ہی دونوں ٹریک مل جاتے ہیں، جس سے سیڑھی بالکل چپٹی ہو جاتی ہے۔",
+   "ro": "Kinaray par pahunchte hi dono track mil jatay hain, jis se seerhi bilkul chapti ho jati hai."
+  },
+  {
+   "sfx": [
+    [
+     "clank",
+     0.5
+    ]
+   ],
+   "ur": "پھر ایک طاقتور موٹر چین ان اسٹیپس کو نچلے فریم کے ذریعے واپس لے جاتی ہے۔",
+   "ro": "Phir aik taqatwar motor chain in steps ko nichlay frame ke zariye wapas le jati hai."
+  },
+  {
+   "sfx": [
+    [
+     "ding",
+     0.7
+    ]
+   ],
+   "ur": "دوسرے سرے پر پہنچ کر ٹریک دوبارہ پھیلتے ہیں اور سیڑھی دوبارہ بن جاتی ہے۔",
+   "ro": "Doosray siray par pahunch kar track dobara phailtay hain aur seerhi dobara ban jati hai."
+  },
+  {
+   "ur": "کیا آپ کو معلوم تھا کہ ان سیڑھیوں کے نیچے دو الگ ٹریکس ہوتے ہیں؟",
+   "ro": "Kiya aap ko maloom tha ke in seerhiyon ke niche do alag tracks hote hain?",
+   "sfx": []
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Escalator",
+  "https://en.wikipedia.org/wiki/Chain_drive"
+ ]
+}
